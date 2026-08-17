@@ -14,14 +14,19 @@ import java.math.BigDecimal;
 public class CurrencyExchangeController {
 
     private final Environment environment;
+    private final CurrencyExchangeRepository currencyExchangeRepository;
 
-    public CurrencyExchangeController(Environment environment) {
+    public CurrencyExchangeController(Environment environment, CurrencyExchangeRepository currencyExchangeRepository) {
         this.environment = environment;
+        this.currencyExchangeRepository = currencyExchangeRepository;
     }
 
     @GetMapping("/from/{from}/to/{to}")
     public CurrencyExchange retrieveExchange(@PathVariable String from, @PathVariable String to) {
-        CurrencyExchange currencyExchange = new CurrencyExchange(100L, from, to, BigDecimal.valueOf(50));
+        CurrencyExchange currencyExchange = currencyExchangeRepository.findByFromAndTo(from, to);
+        if(currencyExchange == null) {
+            throw new RuntimeException("Unable to find data for "+ from + "to" + to);
+        }
         currencyExchange.setEnvironment(environment.getProperty("local.server.port"));
         return currencyExchange;
     }
