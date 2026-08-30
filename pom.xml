@@ -8,11 +8,10 @@
         <version>4.1.0</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
-    <groupId>com.in28minutes</groupId>
-    <artifactId>currency-exchange-service</artifactId>
+    <groupId>com.in28minutes.currency-exchange</groupId>
+    <artifactId>currency-exchange</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>currency-exchange-service</name>
-    <description>currency-exchange-service</description>
+    <packaging>pom</packaging>
     <url/>
     <licenses>
         <license/>
@@ -42,18 +41,6 @@
         <dependency>
             <groupId>org.springframework.cloud</groupId>
             <artifactId>spring-cloud-starter-config</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-data-jpa</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.h2database</groupId>
-            <artifactId>h2</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-h2console</artifactId>
         </dependency>
         <dependency>
             <groupId>org.springframework.cloud</groupId>
@@ -87,7 +74,12 @@
             </dependency>
         </dependencies>
     </dependencyManagement>
-
+    <modules>
+        <module>Components/currency-exchange-db</module>
+        <module>Components/currency-exchange-domain</module>
+        <module>Interfaces/currency-exchange-web</module>
+        <module>Interfaces/currency-exchange-web-client</module>
+    </modules>
     <build>
         <plugins>
             <plugin>
