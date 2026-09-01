@@ -1,6 +1,6 @@
-package com.in28minutes.currencyexchangewebclient.client;
+package com.in28minutes.currencyexchange.client;
 
-import com.in28minutes.currencyexchangedomain.CurrencyExchange;
+import com.in28minutes.currencyexchange.domain.CurrencyExchange;
 import org.springframework.http.HttpMethod;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.web.util.UriComponentsBuilder;

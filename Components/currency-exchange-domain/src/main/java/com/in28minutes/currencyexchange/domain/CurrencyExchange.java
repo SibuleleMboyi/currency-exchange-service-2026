@@ -1,4 +1,4 @@
-package com.in28minutes.currencyexchangedomain;
+package com.in28minutes.currencyexchange.domain;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
