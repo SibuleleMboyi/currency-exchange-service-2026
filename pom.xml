@@ -77,6 +77,7 @@
     <modules>
         <module>Components/currency-exchange-db</module>
         <module>Components/currency-exchange-domain</module>
+        <module>Components/currency-exchange-core</module>
         <module>Interfaces/currency-exchange-web</module>
         <module>Interfaces/currency-exchange-web-client</module>
     </modules>
